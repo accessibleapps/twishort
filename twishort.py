@@ -17,6 +17,6 @@ class TwishortAPI(OAuthEchoClient):
 	def get_text(self, url):
 		html = self.session.get(url).content
 		tree = lxml.html.fromstring(html)
-		text = tree.xpath('.//div[@id="onetweet"]/p')[0]
-		return text.text
+		text = tree.xpath('.//div[@id="onetweet"]/p')[0].text_content()
+		return text
 
